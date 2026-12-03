@@ -27,5 +27,5 @@ anyhow = "1"
 # russh 0.63以降はrussh::keysモジュールへ鍵機能が統合されており、
 # 別クレートrussh-keysは不要(open-english/CLAUDE.md 2026-08-25の
 # アップグレード記録参照)。
-russh = "0.63"
+russh = "0.65"
 
