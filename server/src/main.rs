@@ -75,10 +75,10 @@ async fn read_json_body<T: serde::de::DeserializeOwned>(req: Request) -> Result<
         Ok(collected) => collected.to_bytes(),
         Err(_) => return Err(rs_json_response(StatusCode::BAD_REQUEST, &serde_json::json!({"error": "failed to read request body"}))),
     };
-    // RS-JSON: サイズ・深さ・重複キーの上限つき(図面のbase64を含むため本文は64MiBまで)。
+    // RJSON: サイズ・深さ・重複キーの上限つき(図面のbase64を含むため本文は64MiBまで)。
     let bad = |e: String| rs_json_response(StatusCode::BAD_REQUEST, &serde_json::json!({"error": format!("invalid JSON body: {e}")}));
     let text = std::str::from_utf8(&bytes).map_err(|e| bad(e.to_string()))?;
-    rust_json::from_str_secure::<T>(text, &rust_json::Limits { max_bytes: 64 * 1024 * 1024, ..Default::default() }).map_err(|e| bad(e.to_string()))
+    rjson::from_str_secure::<T>(text, &rjson::Limits { max_bytes: 64 * 1024 * 1024, ..Default::default() }).map_err(|e| bad(e.to_string()))
 }
 
 async fn healthz() -> Response {
